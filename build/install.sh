@@ -118,7 +118,16 @@ phase_s6() {
     pacman -Sy --noconfirm --noprogressbar --needed patch
     mkdir -p /s6-root
     tar -C /s6-root -Jxpf /tmp/s6-overlay-noarch.tar.xz
-    tar -C /s6-root -Jxpf /tmp/s6-overlay-x86_64.tar.xz
+    local s6_arch
+    case "$(uname -m)" in
+        x86_64)  s6_arch=x86_64 ;;
+        aarch64) s6_arch=aarch64 ;;
+        *)
+            printf 'Unsupported architecture for s6-overlay: %s\n' "$(uname -m)" >&2
+            exit 1
+            ;;
+    esac
+    tar -C /s6-root -Jxpf "/tmp/s6-overlay-${s6_arch}.tar.xz"
 
     _ntfy "syslogd-overlay ($S6VER)"
     tar -C /s6-root -Jxpf /tmp/syslogd-overlay-noarch.tar.xz

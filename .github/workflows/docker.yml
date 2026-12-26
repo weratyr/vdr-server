@@ -53,7 +53,7 @@ jobs:
             vdrVersion=$(curl -s 'https://raw.githubusercontent.com/archlinux/aur/vdr/PKGBUILD' | grep -i '^pkgver' | cut -d = -f 2 | tr -d '\r\n')
           fi
           vdrRevision="$(git ls-remote -t 'git://git.tvdr.de/vdr.git' "${vdrVersion}" | head -n1 | cut -f1 | tr -d '\r\n')"
-          baseDigest="$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' archlinux:latest | tr -d '\r\n')"
+          baseDigest="$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' menci/archlinuxarm:latest | tr -d '\r\n')"
           vdr4archRevision="$(git ls-remote 'https://github.com/VDR4Arch/vdr4arch.git' HEAD | cut -f1 | tr -d '\r\n')"
           ciplusRevision="$(git ls-remote 'https://github.com/lmaresch/vdr-ciplus.git' HEAD | cut -f1 | tr -d '\r\n')"
           channellogosTags="$(git ls-remote --tags --sort=-version:refname --refs 'https://github.com/lapicidae/svg-channellogos.git')"
@@ -106,14 +106,14 @@ jobs:
           annotations: |
             ${{ env.commonANNOTATIONS }}
             index,manifest:org.opencontainers.image.base.digest=${{ steps.get_arg.outputs.baseDigest }}
-            index,manifest:org.opencontainers.image.base.name=docker.io/library/archlinux:latest
+            index,manifest:org.opencontainers.image.base.name=docker.io/menci/archlinuxarm:latest
             index,manifest:org.opencontainers.image.created=${{ steps.get_arg.outputs.dateTime }}
             index,manifest:org.opencontainers.image.revision=${{ steps.get_arg.outputs.vdrRevision }}
             index,manifest:org.opencontainers.image.version=${{ steps.get_arg.outputs.vdrVersion }}
           cache-from: type=registry,ref=ghcr.io/${{ github.repository }}:latest
           cache-to: type=inline
           no-cache: ${{ github.event.inputs.no_cache == 'true' }}
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.imageNAME }}:${{ env.latestTAG }}

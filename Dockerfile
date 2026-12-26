@@ -1,10 +1,11 @@
 # --- Stage 1: s6-overlay & syslogd-overlay ---
-FROM archlinux:latest AS s6
+FROM menci/archlinuxarm:latest AS s6
 
 ARG S6VER=3.2.3.2
 
 ADD https://github.com/just-containers/s6-overlay/releases/download/v$S6VER/s6-overlay-noarch.tar.xz /tmp/
 ADD https://github.com/just-containers/s6-overlay/releases/download/v$S6VER/s6-overlay-x86_64.tar.xz /tmp/
+ADD https://github.com/just-containers/s6-overlay/releases/download/v$S6VER/s6-overlay-aarch64.tar.xz /tmp/
 ADD https://github.com/just-containers/s6-overlay/releases/download/v$S6VER/syslogd-overlay-noarch.tar.xz /tmp/
 
 RUN --mount=type=bind,source=build/install.sh,target=/tmp/install.sh \
@@ -12,7 +13,7 @@ RUN --mount=type=bind,source=build/install.sh,target=/tmp/install.sh \
     /usr/bin/bash /tmp/install.sh s6
 
 # --- Stage 2: build AUR packages, VDR & channellogos ---
-FROM archlinux:latest AS builder
+FROM menci/archlinuxarm:latest AS builder
 
 ARG buildOptimize="true" \
     maintainer="lapicidae <github.com/lapicidae>" \
@@ -39,7 +40,7 @@ RUN --mount=type=bind,source=build/install.sh,target=/tmp/install.sh \
     /usr/bin/bash /tmp/install.sh build-vdr
 
 # --- Stage 3: minimal runtime image ---
-FROM archlinux:latest
+FROM menci/archlinuxarm:latest
 
 ARG buildOptimize="true" \
     LANGUAGE="en_US:en_GB:en" \
@@ -89,7 +90,7 @@ ARG authors="A. Hemmerle <github.com/lapicidae>" \
 
 LABEL org.opencontainers.image.authors="${authors}" \
       org.opencontainers.image.base.digest="${baseDigest}" \
-      org.opencontainers.image.base.name="docker.io/library/archlinux:latest" \
+      org.opencontainers.image.base.name="docker.io/menci/archlinuxarm:latest" \
       org.opencontainers.image.created="${dateTime}" \
       org.opencontainers.image.description="Video Disc Recorder (VDR) for playback and recording of television programmes" \
       org.opencontainers.image.documentation="https://github.com/lapicidae/vdr-server/blob/master/README.md" \

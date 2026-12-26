@@ -11,7 +11,8 @@ The Video Disk Recorder ([VDR](http://www.tvdr.de/)) is a free (open source), no
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/lapicidae/vdr-server/docker.yml?logo=github&logoColor=ffffff&style=for-the-badge)](https://github.com/lapicidae/vdr-server/actions/workflows/docker.yml)
 
 
-Image based on [Arch Linux](https://hub.docker.com/_/archlinux), [VDR4Arch](https://github.com/VDR4Arch/vdr4arch) and [s6-overlay](https://github.com/just-containers/s6-overlay).
+Image based on [multi-architecture Arch Linux](https://hub.docker.com/r/menci/archlinuxarm), [VDR4Arch](https://github.com/VDR4Arch/vdr4arch) and [s6-overlay](https://github.com/just-containers/s6-overlay).
+The container image supports `linux/amd64` and `linux/arm64`.
 
 
 ## Features

@@ -34,7 +34,7 @@ Files: `Dockerfile`, `build.sh`, `.github/workflows/docker.yml`
 ### Image Config `LABEL`s (`Dockerfile`)
 
 - Treat `Dockerfile` as the single source of truth for image `LABEL`s. **Never** pass `steps.meta_*.outputs.labels` to `docker/build-push-action`.
-- Keep standard `org.opencontainers.image.*` labels compliant: quote `${...}` values, use full `docker.io/library/archlinux:latest` for `base.name`, omit trailing `/` on `source`/`url`, and use RFC 3339 UTC timestamps (`date -u +'%Y-%m-%dT%H:%M:%SZ'`).
+- Keep standard `org.opencontainers.image.*` labels compliant: quote `${...}` values, use full `docker.io/menci/archlinuxarm:latest` for `base.name`, omit trailing `/` on `source`/`url`, and use RFC 3339 UTC timestamps (`date -u +'%Y-%m-%dT%H:%M:%SZ'`).
 - Use this repository's reverse-domain namespace (`io.github.lapicidae.*`) for bundled component labels, not upstream namespaces (`io.github.lapicidae.vdr4arch.revision`, `io.github.lapicidae.plugin.ciplus.revision`, `io.github.lapicidae.channellogos.revision`).
 
 ### OCI Index/Manifest Annotations (`docker.yml`)
@@ -53,7 +53,7 @@ docker buildx imagetools inspect ghcr.io/lapicidae/vdr-server:latest --format '{
 docker buildx imagetools inspect ghcr.io/lapicidae/vdr-server:latest --raw | jq .annotations
 
 # Base image manifest digest
-docker buildx imagetools inspect --format '{{.Manifest.Digest}}' archlinux:latest
+docker buildx imagetools inspect --format '{{.Manifest.Digest}}' menci/archlinuxarm:latest
 ```
 
 ## Upstream Update Watcher
@@ -61,7 +61,7 @@ docker buildx imagetools inspect --format '{{.Manifest.Digest}}' archlinux:lates
 File: `.github/workflows/watch-updates.yml`
 
 - Keep all project-specific configuration in top-level `env:` (`WATCH_CONFIG` JSON and target workflow inputs). Default `workflow_dispatch` `dry_run` to `true` and `include_optional` to `false`.
-- Default runs check `archlinux:latest` (`docker`) and `VDR4Arch` (`git-head`); optional sources (`vdr-ciplus` via `git-head`, `svg-channellogos` via `git-tag-rev` because its release tag `latest` moves) are only checked when `include_optional` is `true`.
+- Default runs check `menci/archlinuxarm:latest` (`docker`) and `VDR4Arch` (`git-head`); optional sources (`vdr-ciplus` via `git-head`, `svg-channellogos` via `git-tag-rev` because its release tag `latest` moves) are only checked when `include_optional` is `true`.
 - **Workflow & Bash pitfalls:**
   - Never reference `secrets.*` in step `if:` conditions (invalid schema); pass via step `env:` and test `[ -n "$VAR" ]` inside `run:`.
   - Use `IFS='|'` (not `IFS=$'\t'`) when parsing `jq`-joined lines so empty fields do not collapse; use `IFS=$'\t' read` without `head -n 1` pipes on `git ls-remote` output to avoid SIGPIPE under `set -eo pipefail`.

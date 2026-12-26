@@ -9,7 +9,7 @@ if [[ -z "${vdrVersion}" ]]; then
 fi
 dateTime="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 vdrRevision="$(git ls-remote -t 'git://git.tvdr.de/vdr.git' "${vdrVersion}" | head -n1 | cut -f1 | tr -d '\r\n')"
-baseDigest="$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' archlinux:latest | tr -d '\r\n')"
+baseDigest="$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' menci/archlinuxarm:latest | tr -d '\r\n')"
 vdr4archRevision="$(git ls-remote 'https://github.com/VDR4Arch/vdr4arch.git' HEAD | cut -f1 | tr -d '\r\n')"
 ciplusRevision="$(git ls-remote 'https://github.com/lmaresch/vdr-ciplus.git' HEAD | cut -f1 | tr -d '\r\n')"
 channellogosTags="$(git ls-remote --tags --sort=-version:refname --refs 'https://github.com/lapicidae/svg-channellogos.git')"

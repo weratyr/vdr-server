@@ -27,7 +27,7 @@ env:
   WATCH_CONFIG: |
     {
       "sources": {
-        "archlinux":    { "name": "archlinux:latest", "type": "docker",      "ref": "archlinux:latest",                                 "label": "org.opencontainers.image.base.digest" },
+        "archlinux":    { "name": "menci/archlinuxarm:latest", "type": "docker", "ref": "menci/archlinuxarm:latest",                     "label": "org.opencontainers.image.base.digest" },
         "vdr4arch":     { "name": "VDR4Arch",         "type": "git-head",    "ref": "https://github.com/VDR4Arch/vdr4arch.git",         "label": "io.github.lapicidae.vdr4arch.revision" },
         "ciplus":       { "name": "vdr-ciplus",       "type": "git-head",    "ref": "https://github.com/lmaresch/vdr-ciplus.git",       "label": "io.github.lapicidae.plugin.ciplus.revision", "optional": true },
         "channellogos": { "name": "svg-channellogos", "type": "git-tag-rev", "ref": "https://github.com/lapicidae/svg-channellogos.git", "label": "io.github.lapicidae.channellogos.revision", "optional": true }
